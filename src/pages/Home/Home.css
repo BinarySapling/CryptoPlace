@@ -1,0 +1,238 @@
+.home {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: #0d0d0d; /* matches footer */
+  padding: 2rem;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+/* HERO SECTION */
+.hero {
+  text-align: center;
+  max-width: 600px;
+  color: #ffffff;
+  margin-bottom: 3rem;
+}
+
+.hero h1 {
+  font-size: 3.5rem;
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 1rem;
+  text-transform: uppercase;
+  background: linear-gradient(90deg, #00c853, #00e5ff); /* green + cyan accent */
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero p {
+  font-size: 1.2rem;
+  font-weight: 300;
+  margin-bottom: 2rem;
+  color: #bbb;
+}
+
+.hero form {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+.hero input {
+  padding: 0.75rem 1rem;
+  width: 100%;
+  border: 1px solid rgba(0, 200, 83, 0.4); /* green tint */
+  border-radius: 4px;
+  background-color: rgba(255, 255, 255, 0.05);
+  color: #ffffff;
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.3s ease, background 0.3s ease;
+}
+
+.hero input::placeholder {
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.hero input:focus {
+  border-color: #00c853;
+  background: rgba(0, 200, 83, 0.1);
+}
+
+.hero button {
+  padding: 0.75rem 1.5rem;
+  background-color: #00c853;
+  border: none;
+  border-radius: 4px;
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.hero button:hover {
+  background-color: #009624;
+}
+
+/* SEARCH FORM AND SUGGESTIONS */
+.search-container {
+  position: relative;
+  width: 100%;
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+.suggestions-list {
+  position: absolute;
+  top: calc(100% + 0.25rem); /* Small gap below input */
+  left: 0;
+  width: 100%; /* Match input width */
+  max-width: 400px; /* Constrain to input width */
+  background: rgba(13, 13, 13, 0.95); /* Matches dark theme */
+  border: 1px solid rgba(0, 200, 83, 0.4); /* Green tint */
+  border-radius: 4px;
+  max-height: 250px;
+  overflow-y: auto;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  z-index: 1000; /* Ensure above other elements */
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3); /* Subtle shadow */
+  box-sizing: border-box; /* Prevent padding issues */
+}
+
+.suggestions-list li {
+  display: flex;
+  align-items: center;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  font-size: 0.95rem; /* Reasonable text size */
+}
+
+.suggestions-list li:hover {
+  background: rgba(0, 200, 83, 0.15); /* Green hover effect */
+}
+
+.suggestions-list img {
+  width: 20px;
+  height: 20px;
+  margin-right: 0.75rem;
+}
+
+.suggestions-list span {
+  color: #ffffff;
+  font-size: 0.95rem;
+  font-weight: 400;
+}
+
+/* CRYPTO TABLE */
+.crypto-table {
+  width: 100%;
+  max-width: 900px;
+  background-color: rgba(255, 255, 255, 0.03);
+  border-radius: 8px;
+  padding: 1rem;
+  backdrop-filter: blur(6px);
+  box-shadow: 0 0 10px rgba(0, 200, 83, 0.1);
+  overflow-x: auto; /* allow horizontal scroll if too small */
+}
+
+.table-layout {
+  display: grid;
+  grid-template-columns: 1fr 3fr 2fr 2fr 2fr;
+  gap: 1rem;
+  padding: 1rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  align-items: center;
+  min-width: 600px; /* prevents shrinking too much */
+}
+
+.table-layout p {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: #ddd;
+  margin: 0;
+}
+
+.table-layout:nth-child(1) p {
+  font-weight: 600;
+  color: #fff;
+}
+
+.table-layout:nth-child(n+2):hover {
+  background-color: rgba(0, 200, 83, 0.08); /* green hover */
+}
+
+.table-layout p:nth-child(1) {
+  text-align: center;
+}
+
+.table-layout p:nth-child(3),
+.table-layout p:nth-child(4),
+.table-layout p:nth-child(5) {
+  text-align: right;
+}
+
+/* COIN INFO */
+.coin-info {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.coin-info img {
+  height: 24px;
+  width: 24px;
+}
+
+.coin-info p {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #fff;
+}
+
+/* COLORS */
+.positive {
+  color: #00c853; /* green */
+}
+
+.negative {
+  color: #ff3d00; /* red-orange */
+}
+
+/* RESPONSIVENESS */
+@media (max-width: 768px) {
+  .table-layout {
+    grid-template-columns: 1fr 3fr 2fr 2fr; /* remove market cap */
+  }
+
+  .table-layout p:nth-child(5) {
+    display: none; /* hide market cap */
+  }
+}
+
+@media (max-width: 480px) {
+  .table-layout {
+    grid-template-columns: 1fr 3fr 2fr; /* only #, coin, price */
+  }
+
+  .table-layout p:nth-child(4),
+  .table-layout p:nth-child(5) {
+    display: none; /* hide 24h change + market cap */
+  }
+
+  .search-container {
+    max-width: 100%; /* Ensure form fits on smaller screens */
+  }
+
+  .suggestions-list {
+    max-width: 100%; /* Ensure suggestions fit on smaller screens */
+  }
+}

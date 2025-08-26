@@ -1,0 +1,141 @@
+.coin-page {
+  display: flex;
+  justify-content: center;
+  padding: 20px;
+  font-family: 'Segoe UI', sans-serif;
+  box-sizing: border-box;
+  width: 100%;
+  background: #0d0d0d; /* Match Home.css dark theme */
+}
+
+/* Loader Styles */
+.loader-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh; /* Full viewport height */
+  color: #bbb; /* Match text color from Home.css */
+  font-size: 1.2rem;
+}
+
+.loader {
+  border: 4px solid rgba(255, 255, 255, 0.1); /* Light transparent border */
+  border-top: 4px solid #00c853; /* Green accent to match theme */
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  animation: spin 1s linear infinite;
+  margin-bottom: 1rem;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.coin-card {
+  background: #111;
+  color: #fff;
+  padding: 20px;
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  max-width: 800px;
+  width: 100%;
+}
+
+.coin-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 15px;
+  border-bottom: 1px solid #222;
+  padding-bottom: 15px;
+  margin-bottom: 20px;
+}
+
+.coin-header img {
+  width: 55px;
+  height: 55px;
+  object-fit: contain;
+}
+
+.coin-header h1 {
+  font-size: 22px;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.symbol {
+  font-size: 14px;
+  color: #bbb;
+  font-weight: normal;
+}
+
+.coin-info {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.info-item {
+  background: #1a1a1a;
+  padding: 12px;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.label {
+  font-size: 13px;
+  color: #888;
+  margin-bottom: 4px;
+}
+
+.info-item span:last-child {
+  font-weight: bold;
+  font-size: 15px;
+  line-height: 1.3;
+}
+
+.green span:last-child {
+  color: #00c853;
+}
+
+.red span:last-child {
+  color: #ff3d00;
+}
+
+/* Mobile responsiveness */
+@media (max-width: 600px) {
+  .coin-card {
+    padding: 16px;
+  }
+
+  .coin-header h1 {
+    font-size: 18px;
+  }
+
+  .coin-header img {
+    width: 45px;
+    height: 45px;
+  }
+
+  .info-item {
+    padding: 10px;
+  }
+
+  .loader {
+    width: 32px;
+    height: 32px;
+    border-width: 3px;
+  }
+
+  .loader-container {
+    font-size: 1rem;
+  }
+}
